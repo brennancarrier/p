@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine ❤️</title>
+</head>
+
+<body style="text-align:center; margin:0; font-family: Arial;">
+
+  <h1 id="title" style="color: palevioletred; font-size: 90px; margin-top: 80px;">
+    Will you be my valentine ❤️
+  </h1>
+
+  <!-- YES BUTTON -->
+  <button id="yesBtn" onclick="yesClicked()"
+    style="color: palevioletred; font-size: 30px; padding: 15px 40px; margin: 20px;">
+    YESSSS 💕
+  </button>
+
+  <!-- NO BUTTON (moves + grows) -->
+  <button id="noBtn" onclick="moveNo()"
+    style="color: palevioletred; font-size: 30px; padding: 15px 40px; position: absolute; left: 55%; top: 60%;">
+    No....
+  </button>
+
+  <!-- CENTERED GIF + MESSAGE -->
+  <div style="text-align:center; width:100%; margin-top:40px;">
+    <img id="gif" src="" width="500" style="display:none; margin:auto; display:block;">
+    <h2 id="message" style="color: palevioletred; font-size: 40px;"></h2>
+  </div>
+
+<script>
+let clickCount = 0;
+let noSize = 30;
+
+// YES BUTTON FUNCTION (romantic ending)
+function yesClicked() {
+  document.getElementById("title").innerText = "lesss gooo";
+  document.getElementById("message").innerText = "Happy Valentines Day Bab love you!!!";
+
+  const gif = document.getElementById("gif");
+  gif.src = "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+  gif.style.display = "block";
+
+  // Hide both buttons after YES
+  document.getElementById("yesBtn").style.display = "none";
+  document.getElementById("noBtn").style.display = "none";
+}
+
+// NO BUTTON FUNCTION (moves, grows, changes text, shows gif)
+function moveNo() {
+  const noButton = document.getElementById("noBtn");
+  const gif = document.getElementById("gif");
+  const message = document.getElementById("message");
+
+  const texts = [
+    "No....",
+    "bab 😭",
+    "you hate me",
+    "you serious???",
+    ":(",
+    
+  ];
+
+  const gifs = [
+    
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWZyZ2k2NTlodzc0NDN4bzBhYTg5YmVuZDk4eDF6N2hidnFheWM2cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/wr7oA0rSjnWuiLJOY5/giphy.gif",
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWZyZ2k2NTlodzc0NDN4bzBhYTg5YmVuZDk4eDF6N2hidnFheWM2cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y93x7gLXTO5dnSWCEI/giphy.gif",
+    "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eTJrdWV4ODliNTkyb3B5YzVqemY5NGw5OGFqd3Z1NnA0ajF4cjkwOCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/fFa05KbZowXiEIyRse/giphy.gif",
+    "https://media.tenor.com/4E04tezHmg4AAAAM/cat-shaking.gif"
+  ];
+
+  clickCount++;
+
+  // Change button text each click
+  noButton.innerText = texts[Math.min(clickCount, texts.length - 1)];
+
+  // Make NO button bigger each click
+  noSize += 8;
+  noButton.style.fontSize = noSize + "px";
+
+  // Show sad/funny GIF when NO is clicked
+  gif.src = gifs[clickCount % gifs.length];
+  gif.style.display = "block";
+
+
+  // Move button to random position
+  const maxX = window.innerWidth - noButton.offsetWidth;
+  const maxY = window.innerHeight - noButton.offsetHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noButton.style.left = randomX + "px";
+  noButton.style.top = randomY + "px";
+}
+</script>
+
+</body>
+</html>
